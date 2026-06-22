@@ -1,347 +1,349 @@
 <!DOCTYPE html>
 <html lang="az">
 <head>
-<meta charset="UTF-8">
-<!-- maximum-scale=1 və user-scalable=no: mobil ekranda yanlış zoom/yığılma olmasın -->
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#fff0f3">
-<title>Şam yeməyi təklifi 💕</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sənə Özəl Təklif ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --background-color: #fff0f3;
+            --card-bg: #ffffff;
+            --pink-strong: #ff4d6d;
+            --text-dark: #4a4a4a;
+            --text-soft: #7a7a7a;
+        }
 
-<!-- Google Fonts: Poppins -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', 'Montserrat', sans-serif;
+        }
 
-<style>
-  /* ============ Dəyişənlər (rəng paleti) ============ */
-  :root{
-    --bg-1:#fff0f3;
-    --bg-2:#ffe0e6;
-    --card-bg:#ffffff;
-    --pink-strong:#ff4d6d;
-    --pink-strong-dark:#e8395a;
-    --gray-muted:#adb5bd;
-    --gray-text:#495057;
-    --text-dark:#3d2c34;
-    --text-soft:#7a6a70;
-  }
+        body {
+            background-color: var(--background-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
 
-  *{ box-sizing:border-box; }
+        .card {
+            background: var(--card-bg);
+            padding: 30px 24px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
 
-  html, body{
-    margin:0;
-    padding:0;
-    height:100%;
-    /* Buton ekranın hər yerinə "işınlana" bilsin deyə, heç vaxt scroll çıxmasın */
-    overflow:hidden;
-  }
+        .card-emoji {
+            font-size: 50px;
+            margin-bottom: 15px;
+            display: block;
+        }
 
-  body{
-    font-family:'Poppins', sans-serif;
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:24px;
-    background:linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
-    -webkit-tap-highlight-color:transparent;
-  }
+        h1 {
+            color: var(--text-dark);
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 20px;
+        }
 
-  /* ============ Kart ============ */
-  .card{
-    position:relative;
-    width:100%;
-    max-width:380px;
-    background:var(--card-bg);
-    border-radius:28px;
-    padding:clamp(30px,8vw,44px) clamp(22px,7vw,34px);
-    text-align:center;
-    box-shadow:0 24px 50px rgba(255,77,109,.18), 0 4px 14px rgba(0,0,0,.05);
-  }
+        /* Reaksiyalara görə dəyişən mesaj stili */
+        .funny-alert {
+            color: var(--pink-strong);
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 20px;
+            min-height: 24px;
+            display: none;
+            animation: popIn 0.3s ease;
+        }
 
-  /* ============ Sual görünüşü ============ */
-  .question-view{
-    transition:opacity .4s ease, transform .4s ease;
-  }
-  .question-view.hide{
-    opacity:0;
-    transform:translateY(-12px) scale(.96);
-    pointer-events:none;
-  }
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
 
-  .title{
-    font-size:clamp(20px,5.5vw,24px);
-    font-weight:600;
-    line-height:1.45;
-    color:var(--text-dark);
-    margin:0;
-  }
+        /* Düymə Qrupları */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            min-height: 100px;
+            position: relative;
+        }
 
-  .btn-row{
-    display:flex;
-    gap:14px;
-    justify-content:center;
-    margin-top:30px;
-    flex-wrap:wrap;
-  }
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.1s ease, background-color 0.3s ease;
+        }
 
-  .btn{
-    appearance:none;
-    border:none;
-    cursor:pointer;
-    font-family:inherit;
-    font-weight:600;
-    font-size:15.5px;
-    padding:14px 22px;
-    border-radius:16px;
-    touch-action:manipulation;
-    -webkit-tap-highlight-color:transparent;
-    user-select:none;
-    transition:transform .15s ease, box-shadow .15s ease;
-  }
+        .yes-btn {
+            background-color: var(--pink-strong);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.2);
+            transform-origin: center;
+            z-index: 10;
+        }
 
-  .btn-yes{
-    background:var(--pink-strong);
-    color:#fff;
-    box-shadow:0 12px 24px rgba(255,77,109,.35);
-  }
-  .btn-yes:hover{ transform:translateY(-2px) scale(1.03); background:var(--pink-strong-dark); }
-  .btn-yes:active{ transform:scale(.97); }
+        .no-btn {
+            background-color: #adb5bd;
+            color: white;
+            z-index: 5;
+        }
 
-  .btn-no{
-    background:var(--gray-muted);
-    color:var(--gray-text);
-    box-shadow:0 8px 16px rgba(0,0,0,.08);
-    position:relative; /* "qaçma" başlayana qədər normal axında qalır */
-    z-index:50;
-    white-space:nowrap;     /* mətn dəyişəndə iki sətrə bölünməsin */
-    max-width:78vw;         /* uzun ifadələr kiçik ekranda da sığsın */
-  }
+        /* Planlaşdırma və Seçim Ekranı CSS-ləri */
+        .success-subtitle {
+            color: var(--text-soft);
+            margin-top: 10px;
+            margin-bottom: 24px;
+            font-size: 15px;
+        }
 
-  /* Buton ekrana "işınlandıqdan" sonra alacağı vəziyyət */
-  .btn-no.escaping{
-    position:fixed;
-    z-index:999;
-  }
+        .plan-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
 
-  /* Hər "qaçış"da kiçik bir canlanma effekti (yerdəyişmə özü ANI olur, bu sadəcə bir "pop") */
-  @keyframes jumpPop{
-    0%   { transform:scale(.78) rotate(-10deg); }
-    55%  { transform:scale(1.1) rotate(5deg); }
-    100% { transform:scale(1) rotate(0deg); }
-  }
-  .btn-no.jump{
-    animation:jumpPop .35s ease;
-  }
+        .plan-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            text-align: left;
+            font-size: 14px;
+        }
 
-  /* ============ Uğur (təbrik) görünüşü ============ */
-  .success-view{
-    display:none;
-    opacity:0;
-    transform:translateY(8px) scale(.97);
-    transition:opacity .5s ease, transform .5s ease;
-  }
-  .success-view.show{
-    opacity:1;
-    transform:translateY(0) scale(1);
-  }
+        .date-input,
+        .place-select {
+            width: 100%;
+            border: 1px solid #ffccd5;
+            outline: none;
+            padding: 14px;
+            border-radius: 14px;
+            background: #fff4f6;
+            font-size: 15px;
+            color: var(--text-dark);
+        }
 
-  .heart-emoji{
-    font-size:58px;
-    line-height:1;
-    display:block;
-    margin-bottom:14px;
-    animation:heartBeat 1.2s ease-in-out infinite;
-  }
-  @keyframes heartBeat{
-    0%,100%{ transform:scale(1); }
-    50%{ transform:scale(1.12); }
-  }
+        .confirm-plan-btn {
+            margin-top: 12px;
+            border: none;
+            border-radius: 16px;
+            padding: 14px;
+            background: var(--pink-strong);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            box-shadow: 0 12px 24px rgba(255, 77, 109, .25);
+        }
 
-  .success-text{
-    font-size:clamp(19px,5vw,22px);
-    font-weight:600;
-    color:var(--text-dark);
-    margin:0;
-    line-height:1.5;
-  }
+        /* Premium Final Ekranı */
+        .final-plan-details {
+            background: #fff4f6;
+            padding: 16px;
+            border-radius: 16px;
+            margin: 20px 0;
+            text-align: left;
+            border-left: 4px solid var(--pink-strong);
+        }
 
-  /* Hərəkətə həssas istifadəçilər üçün animasiyaları yumşaldırıq */
-  @media (prefers-reduced-motion: reduce){
-    .btn-no.jump{ animation:none; }
-    .heart-emoji{ animation:none; }
-    .question-view, .success-view{ transition:opacity .2s linear; }
-  }
+        .final-plan-details p {
+            font-size: 16px;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
 
-  /* Çox kiçik ekranlar üçün əlavə sıxlaşdırma */
-  @media (max-width:340px){
-    .card{ padding:26px 18px; }
-    .btn{ padding:12px 16px; font-size:14.5px; }
-  }
-</style>
+        .waiting-text {
+            font-weight: 600;
+            color: var(--pink-strong);
+            margin-top: 15px;
+            font-size: 16px;
+        }
+    </style>
 </head>
 <body>
 
-  <div class="card">
+    <div class="card" id="main-card">
+        
+        <div id="step-question">
+            <span class="card-emoji">❤️</span>
+            <h1>Mənimlə bu həftəsonu şam yeməyinə çıxarsan?</h1>
+            
+            <p class="funny-alert" id="funnyAlert"></p>
 
-    <!-- ===== 1) Sual görünüşü ===== -->
-    <div class="question-view">
-      <p class="title">Mənimlə bu həftəsonu şam yeməyinə çıxarsan? ❤️</p>
+            <div class="btn-group">
+                <button class="btn yes-btn" id="yesBtn">Hə, əlbəttə! ✨</button>
+                <button class="btn no-btn" id="noBtn">Yox</button>
+            </div>
+        </div>
 
-      <div class="btn-row">
-        <button id="yesBtn" class="btn btn-yes">Hə, əlbəttə! ✨</button>
-        <button id="noBtn" class="btn btn-no">Yox</button>
-      </div>
+        <div id="step-plan" style="display: none;">
+            <span class="card-emoji">💖</span>
+            <h1>Razılaşdıq! 💖</h1>
+            <p class="success-subtitle">İndi isə kiçik bir plan quraq...</p>
+            
+            <div class="plan-section">
+                <label class="plan-label">📅 Tarixi seç</label>
+                <input type="date" class="date-input" id="meetDate">
+
+                <label class="plan-label">📍 Məkanı seç</label>
+                <select class="place-select" id="meetPlace">
+                    <option>Restoran 🍽️</option>
+                    <option>Kafe ☕</option>
+                    <option>Dəniz kənarı 🌊</option>
+                    <option>Park 🌳</option>
+                    <option>Sürpriz olsun 🎁</option>
+                </select>
+
+                <button class="confirm-plan-btn" id="confirmPlanBtn">Planı təsdiqlə 💕</button>
+            </div>
+        </div>
+
+        <div id="step-final" style="display: none;">
+            <span class="card-emoji">🥰</span>
+            <h1>💖 Plan hazırdır!</h1>
+            
+            <div class="final-plan-details">
+                <p>📅 <span id="finalDate"></span></p>
+                <p>📍 <span id="finalPlace"></span></p>
+            </div>
+
+            <p class="waiting-text">Səbirsizliklə gözləyirəm ❤️</p>
+        </div>
+
     </div>
 
-    <!-- ===== 2) Uğur (təbrik) görünüşü — başlanğıcda gizli ===== -->
-    <div class="success-view">
-      <span class="heart-emoji">💖</span>
-      <p class="success-text">Razılaşdıq! 💖 Ətraflı danışarıq...</p>
-    </div>
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const stepQuestion = document.getElementById('step-question');
+        const stepPlan = document.getElementById('step-plan');
+        const stepFinal = document.getElementById('step-final');
+        const confirmPlanBtn = document.getElementById('confirmPlanBtn');
+        const funnyAlert = document.getElementById('funnyAlert');
 
-  </div>
+        let yesScale = 1;
+        let noCount = 0;
 
-  <!-- Konfeti kitabxanası (CDN) -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+        // Düymə hər qaçanda çıxacaq mesajlar silsiləsi
+        const messages = [
+            "Aaa, hara basırsan? 😮",
+            "Doğrudan yox deyirsən? 🥺",
+            "Bir az da inadkar olsaq? 😜",
+            "Yaxşı, yaxşı, tuta bilsən basarsan! 🏃‍♂️",
+            "Oyy yoruldum, tamam, dayandım bas... 😔"
+        ];
 
-  <script>
-    const noBtn          = document.getElementById('noBtn');
-    const yesBtn          = document.getElementById('yesBtn');
-    const questionView    = document.querySelector('.question-view');
-    const successView     = document.querySelector('.success-view');
+        // "Yox" düyməsinin qaçma və idarəetmə mexanizmi
+        function handleNoButtonMovement(e) {
+            if (e) e.preventDefault(); // Mobil sensor xətalarını önləyir
 
-    const SAFE_MARGIN = 16; // butonun ekran kənarından minimum məsafəsi (scroll çıxmasın)
+            noCount++;
 
-    /* "Yox" düyməsi hər qaçışda fərqli, məzəli bir yazı göstərsin */
-    const noTexts = [
-      'Yox',
-      'Cəhd et yenə 😏',
-      'Tuta bilməzsən! 🏃',
-      'Heç vaxt! 😜',
-      'Başqa yol yoxdur',
-      'Bunu unut 🙅‍♀️',
-      'Mən artıq qaçdım',
-      'Şanssızsan 😂',
-      'Hə-yə bas daha yaxşıdır 😉',
-      'Vaxt itirirsən ⏳',
-      'Cavab dəyişmir!',
-      'Məni tapa bilməzsən 👀',
-      'Ciddi danışırıq, qaç 😅'
-    ];
-    let lastTextIndex = -1;
+            // "Hə" düyməsini hər dəfə böyütmək
+            yesScale += 0.05;
+            yesBtn.style.transform = `scale(${yesScale})`;
 
-    function getNextNoText(){
-      let idx;
-      do { idx = Math.floor(Math.random() * noTexts.length); }
-      while (idx === lastTextIndex && noTexts.length > 1);
-      lastTextIndex = idx;
-      return noTexts[idx];
-    }
+            // Dinamik mesajı dəyişdirib göstərmək
+            if (noCount <= messages.length) {
+                funnyAlert.innerText = messages[noCount - 1];
+                funnyAlert.style.display = 'block';
+            }
 
-    /**
-     * "Yox" butonunu ekranın təsadüfi (amma pəncərə daxilində qalan) bir
-     * nöqtəsinə "işınlayır". Mövqe DƏYİŞİKLİYİ animasiyasız, ANİDƏN olur —
-     * sadəcə kiçik bir "pop" effekti üçün ayrıca animasiya class-ı əlavə edilir.
-     */
-    function teleportNoButton(){
-      // Mətni dəyişirik, sonra yeni mətnə uyğun mövqeni hesablayırıq
-      noBtn.textContent = getNextNoText();
-      noBtn.classList.add('escaping');
-      repositionNoButton();
+            // 5-ci chddə qaçmağı dayandırır və kliklənməyə imkan verir
+            if (noCount >= 5) {
+                noBtn.style.position = 'static';
+                noBtn.style.transform = 'none';
+                return;
+            }
 
-      // Kiçik "pop" animasiyasını yenidən işə salmaq üçün reflow trick
-      noBtn.classList.remove('jump');
-      void noBtn.offsetWidth;
-      noBtn.classList.add('jump');
-    }
+            // Ekran sərhədləri daxilində təsadüfi koordinasiya
+            const padding = 20;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
 
-    /* Yalnız mövqeni yeniləyir (mətni DƏYİŞMİR) — resize zamanı istifadə olunur */
-    function repositionNoButton(){
-      // Yeni mətnə uyğun həqiqi ölçünü öyrənmək üçün ölçüləri sıfırlayıb yenidən ölçürük
-      noBtn.style.width  = 'auto';
-      noBtn.style.height = 'auto';
-      const rect = noBtn.getBoundingClientRect();
-      noBtn.style.width  = rect.width  + 'px';
-      noBtn.style.height = rect.height + 'px';
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
 
-      const btnW = noBtn.offsetWidth;
-      const btnH = noBtn.offsetHeight;
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${randomX}px`;
+            noBtn.style.top = `${randomY}px`;
+        }
 
-      // Pəncərə sərhədləri daxilində qalan maksimum sol/üst dəyərlər
-      const maxLeft = window.innerWidth  - btnW - SAFE_MARGIN;
-      const maxTop  = window.innerHeight - btnH - SAFE_MARGIN;
+        // Həm desktop mouseover, həm mobil toxunuş üçün təyin edirik
+        noBtn.addEventListener('mouseover', handleNoButtonMovement);
+        noBtn.addEventListener('touchstart', handleNoButtonMovement, { passive: false });
 
-      // Təsadüfi, lakin sərhəd daxilində qalan yeni koordinatlar
-      const newLeft = SAFE_MARGIN + Math.random() * Math.max(0, maxLeft - SAFE_MARGIN);
-      const newTop  = SAFE_MARGIN + Math.random() * Math.max(0, maxTop  - SAFE_MARGIN);
-
-      noBtn.style.left = newLeft + 'px';
-      noBtn.style.top  = newTop  + 'px';
-    }
-
-    /* ---- Masaüstü: siçan üzərinə gələn kimi qaçır ---- */
-    noBtn.addEventListener('mouseenter', teleportNoButton);
-
-    /* ---- Mobil: barmaq dəyən kimi (click-dən ƏVVƏL) qaçır ----
-       preventDefault click event-inin tetiklenməsinin qarşısını alır,
-       beləliklə düymə "basılmadan" yer dəyişdirir. */
-    noBtn.addEventListener('touchstart', function(e){
-      e.preventDefault();
-      teleportNoButton();
-    }, { passive:false });
-
-    /* ---- Əlavə təhlükəsizlik: hər nədənsə click hələ də tetiklensə ---- */
-    noBtn.addEventListener('click', function(e){
-      e.preventDefault();
-      teleportNoButton();
-    });
-
-    /* ---- Ekran ölçüsü dəyişsə (mobil ekran fırlansa) düymə görünməz qalmasın ---- */
-    window.addEventListener('resize', function(){
-      if (noBtn.classList.contains('escaping')) repositionNoButton();
-    });
-
-    /* ====== "Hə" düyməsi: kart məzmununu dəyiş + konfeti ====== */
-    yesBtn.addEventListener('click', function(){
-      questionView.classList.add('hide');
-
-      setTimeout(function(){
-        questionView.style.display = 'none';
-        successView.style.display  = 'block';
-        // bir tick gözləyirik ki, transition düzgün işə düşsün
-        requestAnimationFrame(function(){
-          successView.classList.add('show');
+        // Əgər qız arkadaşın "Yox" düyməsini basmağı bacarsa (Sürpriz Tələsi)
+        noBtn.addEventListener('click', () => {
+            alert("Xəta baş verdi: Bu cihazda 'Yox' düyməsi aktiv deyil! Dünyanın qanunlarına əsasən mən bunu 'Hə' kimi qəbul edirəm! 😉❤️");
+            executeYesAction();
         });
-      }, 400);
 
-      launchConfetti();
-    });
+        // "Hə" əməliyyatının icrası
+        function executeYesAction() {
+            confetti({
+                particleCount: 140,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
 
-    /* ====== Konfeti effekti (canvas-confetti) ====== */
-    function launchConfetti(){
-      const colors = ['#ff4d6d', '#ff8fa3', '#ffb3c1', '#ffe0e6'];
+            stepQuestion.style.display = 'none';
+            stepPlan.style.display = 'block';
+        }
 
-      // İlk böyük partlayış
-      confetti({
-        particleCount: 150,
-        spread: 100,
-        startVelocity: 45,
-        origin: { y: 0.6 },
-        colors: colors
-      });
+        yesBtn.addEventListener('click', executeYesAction);
 
-      // 3 saniyə boyunca hər iki yan küncdən davamlı konfeti axını
-      const duration = 3000;
-      const endTime  = Date.now() + duration;
+        // Planı təsdiqləmə addımı
+        confirmPlanBtn.addEventListener('click', () => {
+            const rawDate = document.getElementById('meetDate').value;
+            const selectedPlace = document.getElementById('meetPlace').value;
 
-      (function frame(){
-        confetti({ particleCount: 5, angle: 60,  spread: 65, origin: { x: 0 }, colors: colors });
-        confetti({ particleCount: 5, angle: 120, spread: 65, origin: { x: 1 }, colors: colors });
-        if (Date.now() < endTime) requestAnimationFrame(frame);
-      })();
-    }
-  </script>
+            if (!rawDate) {
+                alert('Zəhmət olmasa, tariximizi seç! 📅');
+                return;
+            }
 
+            // Tarixi gözəl formata salmaq (məs: 2026-07-12 -> 12 İyul)
+            let formattedDate = rawDate;
+            try {
+                const dateObj = new Date(rawDate);
+                const day = dateObj.getDate();
+                const monthsAz = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "İyun", "İyul", "Avqust", "Sentyabr", "Oktyabr", "Noyabr", "Dekabr"];
+                const monthName = monthsAz[dateObj.getMonth()];
+                formattedDate = `${day} ${monthName}`;
+            } catch (err) {
+                formattedDate = rawDate; 
+            }
+
+            document.getElementById('finalDate').innerText = formattedDate;
+            document.getElementById('finalPlace').innerText = selectedPlace;
+
+            stepPlan.style.display = 'none';
+            stepFinal.style.display = 'block';
+
+            // Güclü final konfetiləri
+            confetti({ particleCount: 100, angle: 60, spread: 55, origin: { x: 0 } });
+            confetti({ particleCount: 100, angle: 120, spread: 55, origin: { x: 1 } });
+        });
+    </script>
 </body>
 </html>
